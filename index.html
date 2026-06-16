@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alex's 投放案例 — 全球效果广告实战成绩单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Hanken+Grotesk:wght@300..800&family=JetBrains+Mono:wght@400..700&family=Noto+Sans+SC:wght@300..800&family=Noto+Serif+SC:wght@400..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d0b;
+    --bg-2:#0e1310;
+    --panel:#11160f;
+    --ink:#f3f0e6;
+    --muted:#9aa39a;
+    --faint:#5c655c;
+    --lime:#c8f24e;
+    --lime-2:#9be03a;
+    --gold:#e9cc8c;
+    --line:rgba(243,240,230,0.10);
+    --line-2:rgba(243,240,230,0.06);
+    --serif:"Fraunces","Noto Serif SC",Georgia,serif;
+    --sans:"Hanken Grotesk","Noto Sans SC",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    --maxw:1240px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--lime);color:#0a0d0b}
+
+  /* ---- atmosphere / grain ---- */
+  .grain{
+    position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+  .mesh{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(60% 50% at 80% -5%, rgba(200,242,78,.14), transparent 60%),
+      radial-gradient(45% 40% at 8% 12%, rgba(233,204,140,.10), transparent 60%),
+      radial-gradient(70% 60% at 50% 110%, rgba(155,224,58,.08), transparent 60%),
+      var(--bg);
+  }
+
+  a{color:inherit;text-decoration:none}
+
+  /* ---- layout ---- */
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  section{position:relative}
+
+  /* ---- nav ---- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;
+    backdrop-filter:blur(14px);
+    background:linear-gradient(180deg,rgba(10,13,11,.85),rgba(10,13,11,0));
+    border-bottom:1px solid transparent;
+    transition:border-color .4s, background .4s;
+  }
+  nav{gap:14px}
+  nav.scrolled{border-bottom:1px solid var(--line);background:rgba(10,13,11,.92)}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.18em;font-size:13px;text-transform:uppercase;white-space:nowrap}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime);flex-shrink:0}
+  .navlinks{display:flex;gap:30px;font-size:13px;color:var(--muted);font-weight:500}
+  .navlinks a{transition:color .25s;position:relative}
+  .navlinks a:hover{color:var(--ink)}
+  .nav-cta{
+    font-family:var(--mono);font-size:12px;border:1px solid var(--line);
+    padding:9px 16px;border-radius:100px;color:var(--ink);transition:.25s;
+    white-space:nowrap;flex-shrink:0;
+  }
+  .nav-cta:hover{background:var(--lime);color:#0a0d0b;border-color:var(--lime)}
+  @media(max-width:820px){.navlinks{display:none}}
+
+  /* ---- hero ---- */
+  header.hero{padding:150px 0 80px;position:relative}
+  .kicker{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--lime);
+    border:1px solid var(--line);border-radius:100px;padding:8px 16px;
+    margin-bottom:36px;
+  }
+  .kicker .pulse{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+
+  h1.title{
+    font-family:var(--serif);
+    font-weight:380;
+    font-size:clamp(34px,4.1vw,58px);
+    line-height:1.12;
+    letter-spacing:-.015em;
+    margin-bottom:28px;
+    max-width:13ch;
+  }
+  h1.title em{font-style:italic;color:var(--lime);font-weight:420}
+  h1.title .gold{color:var(--gold);font-style:italic}
+  .hero-sub{
+    max-width:560px;font-size:clamp(16px,1.7vw,19px);color:var(--muted);
+    margin-bottom:46px;
+  }
+  .hero-sub b{color:var(--ink);font-weight:600}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .btn{
+    font-family:var(--mono);font-size:13px;letter-spacing:.04em;
+    padding:15px 28px;border-radius:100px;transition:.3s;cursor:pointer;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--lime);color:#0a0d0b;font-weight:700}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px -10px rgba(200,242,78,.5)}
+  .btn-ghost{border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .btn-tg{display:inline-flex;align-items:center;gap:9px}
+  .btn-tg svg{margin-top:-1px}
+
+  .hero-marquee{
+    margin-top:84px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;padding:20px 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  }
+  .marquee-track{display:flex;gap:56px;width:max-content;animation:scrollx 26s linear infinite}
+  .marquee-track span{
+    font-family:var(--mono);font-size:14px;letter-spacing:.12em;color:var(--faint);
+    text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:56px;
+  }
+  .marquee-track span::after{content:"✦";color:var(--lime);opacity:.6}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
+
+  /* ---- stat band ---- */
+  .statband{padding:30px 0 10px}
+  .stats-grid{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:0;
+    border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);
+  }
+  .stat{padding:30px 24px;border-right:1px solid var(--line-2);position:relative}
+  .stat:last-child{border-right:none}
+  .stat .num{font-family:var(--serif);font-size:clamp(26px,2.7vw,40px);font-weight:430;line-height:1;letter-spacing:-.015em;white-space:nowrap}
+  .stat .num small{font-size:.55em;color:var(--lime);font-family:var(--mono);font-weight:600;margin-left:2px}
+  .stat .lab{font-size:12.5px;color:var(--muted);margin-top:10px;font-family:var(--sans)}
+  @media(max-width:980px){.stats-grid{grid-template-columns:repeat(3,1fr)}.stat:nth-child(3){border-right:none}.stat{border-bottom:1px solid var(--line-2)}}
+  @media(max-width:560px){.stats-grid{grid-template-columns:repeat(2,1fr)}.stat:nth-child(odd){border-right:1px solid var(--line-2)}.stat:nth-child(even){border-right:none}}
+
+  /* ---- section heading ---- */
+  .sec-head{padding:110px 0 50px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--lime);letter-spacing:.18em}
+  .sec-title{font-family:var(--serif);font-size:clamp(32px,5vw,62px);font-weight:360;line-height:1.02;letter-spacing:-.02em;max-width:680px}
+  .sec-title em{font-style:italic;color:var(--gold)}
+  .sec-desc{color:var(--muted);max-width:340px;font-size:15px}
+
+  /* ---- case cards ---- */
+  .case{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center;
+    padding:60px 0;border-top:1px solid var(--line);
+  }
+  .case.flip .case-media{order:2}
+  .case.flip .case-body{order:1}
+  @media(max-width:920px){.case{grid-template-columns:1fr;gap:34px}.case.flip .case-media{order:0}.case.flip .case-body{order:0}}
+
+  .frame{
+    position:relative;border-radius:16px;overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--panel);
+    box-shadow:0 40px 90px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.02) inset;
+    transition:transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s;
+  }
+  .frame:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 60px 120px -40px rgba(0,0,0,.95),0 0 60px -30px rgba(200,242,78,.4)}
+  .frame .bar{
+    display:flex;align-items:center;gap:8px;padding:12px 16px;
+    background:linear-gradient(180deg,rgba(255,255,255,.04),transparent);
+    border-bottom:1px solid var(--line-2);
+  }
+  .frame .bar i{width:11px;height:11px;border-radius:50%;background:#2c332b;display:block}
+  .frame .bar i:nth-child(1){background:#e9cc8c66}
+  .frame .bar i:nth-child(2){background:#9be03a55}
+  .frame .bar i:nth-child(3){background:#3a423a}
+  .frame .bar .url{
+    margin-left:12px;font-family:var(--mono);font-size:11px;color:var(--faint);
+    background:rgba(0,0,0,.3);padding:5px 14px;border-radius:100px;flex:1;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .frame{cursor:zoom-in}
+  .frame img{display:block;width:100%;height:auto}
+  .frame .zoom{
+    position:absolute;right:12px;bottom:12px;z-index:3;
+    display:flex;align-items:center;gap:6px;
+    font-family:var(--mono);font-size:11px;color:var(--ink);
+    background:rgba(10,13,11,.72);backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:100px;padding:6px 12px;
+    opacity:0;transform:translateY(6px);transition:.3s;pointer-events:none;
+  }
+  .frame:hover .zoom{opacity:1;transform:none}
+  @media(hover:none){.frame .zoom{opacity:1;transform:none}}
+
+  /* ---- lightbox ---- */
+  .lb{
+    position:fixed;inset:0;z-index:1000;display:none;
+    align-items:center;justify-content:center;padding:clamp(14px,3vw,40px);
+    background:rgba(6,8,7,.93);backdrop-filter:blur(10px);cursor:zoom-out;
+  }
+  .lb.open{display:flex;animation:lbin .3s ease}
+  @keyframes lbin{from{opacity:0}to{opacity:1}}
+  .lb img{max-width:96vw;max-height:90vh;border-radius:10px;border:1px solid var(--line);
+    box-shadow:0 40px 130px rgba(0,0,0,.85);cursor:default;
+    animation:lbzoom .35s cubic-bezier(.2,.7,.2,1)}
+  @keyframes lbzoom{from{transform:scale(.92);opacity:.5}to{transform:scale(1);opacity:1}}
+  .lb-close{position:absolute;top:20px;right:24px;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);
+    font-size:20px;display:grid;place-items:center;cursor:pointer;transition:.25s}
+  .lb-close:hover{background:var(--lime);color:#0a0d0b;border-color:var(--lime)}
+  .lb-cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;
+    font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+
+  .platform-tag{
+    display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;
+  }
+  .platform-tag .chip{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:12px;color:#0a0d0b}
+  .case-body h3{font-family:var(--serif);font-size:clamp(26px,3vw,38px);font-weight:380;line-height:1.05;letter-spacing:-.01em;margin-bottom:16px}
+  .case-body h3 em{font-style:italic;color:var(--lime)}
+  .case-body p{color:var(--muted);font-size:15px;margin-bottom:26px;max-width:440px}
+
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .metric{border:1px solid var(--line);border-radius:12px;padding:16px 14px;background:rgba(255,255,255,.015);transition:.3s}
+  .metric:hover{border-color:var(--lime);background:rgba(200,242,78,.05)}
+  .metric .v{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-weight:440;line-height:1;letter-spacing:-.01em}
+  .metric .v small{font-family:var(--mono);font-size:.5em;color:var(--lime);font-weight:600}
+  .metric .k{font-size:11.5px;color:var(--faint);margin-top:8px;letter-spacing:.02em}
+
+  /* ---- regions ---- */
+  .regions{padding:30px 0}
+  .region-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .region{
+    border:1px solid var(--line);border-radius:14px;padding:24px 20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);
+    transition:.35s;position:relative;overflow:hidden;
+  }
+  .region:hover{transform:translateY(-6px);border-color:var(--lime)}
+  .region .flag{height:34px;margin-bottom:15px;display:flex;align-items:center}
+  .region .flag img.fl{height:27px;width:auto;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.5);outline:1px solid rgba(255,255,255,.1);outline-offset:-1px}
+  .region .flag img.gl{height:34px;width:34px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+  .region .rn{font-weight:700;font-size:15px}
+  .region .rc{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:5px}
+  @media(max-width:900px){.region-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:540px){.region-grid{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---- capabilities ---- */
+  .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cap{border:1px solid var(--line);border-radius:18px;padding:34px 28px;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);transition:.35s}
+  .cap:hover{border-color:var(--line);transform:translateY(-6px);background:linear-gradient(180deg,rgba(200,242,78,.06),transparent)}
+  .cap .ico{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--lime);margin-bottom:18px}
+  .cap h4{font-size:19px;font-weight:700;margin-bottom:10px}
+  .cap p{color:var(--muted);font-size:14.5px}
+  @media(max-width:900px){.cap-grid{grid-template-columns:1fr}}
+
+  /* ---- cta ---- */
+  .cta{margin:120px 0 0;padding:90px 40px;border-radius:28px;position:relative;overflow:hidden;
+    border:1px solid var(--line);text-align:center;
+    background:
+      radial-gradient(60% 120% at 50% 0%, rgba(200,242,78,.16), transparent 60%),
+      linear-gradient(180deg,rgba(255,255,255,.03),transparent);
+  }
+  .cta h2{font-family:var(--serif);font-size:clamp(34px,6vw,76px);font-weight:340;line-height:1;letter-spacing:-.02em;margin-bottom:26px}
+  .cta h2 em{font-style:italic;color:var(--lime)}
+  .cta p{color:var(--muted);max-width:480px;margin:0 auto 40px;font-size:16px}
+
+  footer{padding:70px 0 50px;border-top:1px solid var(--line);margin-top:90px;color:var(--faint);font-size:13px}
+  .foot-grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+  .foot-grid .mono{font-family:var(--mono);letter-spacing:.1em}
+
+  /* ---- responsive refinements ---- */
+  @media(max-width:1024px){
+    .case{gap:40px}
+    .sec-head{padding:88px 0 40px}
+    .sec-desc{max-width:100%}
+  }
+  @media(max-width:768px){
+    .wrap{padding:0 20px}
+    nav{padding:13px 16px;gap:10px}
+    .brand{letter-spacing:.04em;font-size:12px;gap:8px}
+    .nav-cta{font-size:11px;padding:8px 13px}
+    header.hero{padding:104px 0 50px}
+    .kicker{margin-bottom:24px;font-size:10.5px;letter-spacing:.12em;padding:7px 13px;line-height:1.5}
+    h1.title{margin-bottom:22px;max-width:100%}
+    .hero-sub{margin-bottom:32px;font-size:15px}
+    .hero-actions{flex-direction:column;align-items:stretch;gap:12px}
+    .hero-actions .btn{width:100%;text-align:center;justify-content:center}
+    .hero-marquee{margin-top:46px;padding:15px 0}
+    .marquee-track{gap:40px}
+    .marquee-track span{font-size:12px;gap:40px}
+    .sec-head{padding:60px 0 30px;gap:16px}
+    .sec-title{max-width:100%}
+    .sec-desc{font-size:14px}
+    .case{padding:38px 0;gap:26px}
+    .frame .bar{padding:10px 12px}
+    .frame .bar .url{font-size:10px;padding:4px 10px}
+    .case-body p{font-size:14px;margin-bottom:22px}
+    .metrics{gap:9px}
+    .metric{padding:12px 9px;border-radius:10px}
+    .metric .k{font-size:10.5px;margin-top:6px}
+    .cap{padding:26px 22px}
+    .region{padding:20px 16px}
+    .cta{margin-top:72px;padding:52px 20px;border-radius:22px}
+    .cta p{font-size:15px}
+    .btn{padding:14px 22px;font-size:12.5px}
+    footer{padding:50px 0 38px}
+    .foot-grid{flex-direction:column;align-items:flex-start;gap:12px}
+  }
+  @media(max-width:560px){
+    .stat{padding:22px 16px}
+    .stat .num{font-size:24px}
+    .stat .lab{font-size:11.5px;margin-top:8px}
+  }
+  @media(max-width:430px){
+    nav{padding:12px 14px}
+    .brand{font-size:11px}
+    .nav-cta{font-size:10.5px;padding:7px 11px}
+    .metric .v{font-size:18px}
+    .metric .k{font-size:10px}
+    .platform-tag{font-size:10.5px;gap:7px}
+    .region-grid{gap:10px}
+  }
+
+  /* ---- reveal ---- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<div class="grain"></div>
+
+<nav id="nav">
+  <div class="brand"><span class="dot"></span>Alex&#39;s 投放案例</div>
+  <div class="navlinks">
+    <a href="#cases">实战案例</a>
+    <a href="#regions">全球覆盖</a>
+    <a href="#cap">服务能力</a>
+    <a href="#contact">联系我们</a>
+  </div>
+  <a href="https://t.me/MeldoLee" target="_blank" rel="noopener" class="nav-cta">Telegram 联系 →</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker reveal in"><span class="pulse"></span>Google · Meta · Microsoft 全渠道效果投放</span>
+    <h1 class="title reveal in d1">把每一分预算<br>变成<em>可被衡量</em>的<br><span class="gold">真实增长</span>。</h1>
+    <p class="hero-sub reveal in d2">我们操盘横跨 <b>Google Ads、Meta、Microsoft Bing</b> 的全球效果广告，以 <b>GA4 + GTM</b> 构建完整数据追踪闭环。下方每一组数据，都来自<b>真实投放后台</b>。</p>
+    <div class="hero-actions reveal in d3">
+      <a href="#cases" class="btn btn-primary">查看实战成绩单</a>
+      <a href="https://t.me/MeldoLee" target="_blank" rel="noopener" class="btn btn-ghost">Telegram 联系我</a>
+    </div>
+  </div>
+  <div class="hero-marquee reveal in d4">
+    <div class="marquee-track">
+      <span>Google Ads</span><span>Meta Ads</span><span>Microsoft Advertising</span><span>Google Analytics 4</span><span>Google Tag Manager</span><span>Performance Max</span>
+      <span>Google Ads</span><span>Meta Ads</span><span>Microsoft Advertising</span><span>Google Analytics 4</span><span>Google Tag Manager</span><span>Performance Max</span>
+    </div>
+  </div>
+</header>
+
+<!-- STAT BAND -->
+<section class="statband">
+  <div class="wrap">
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="num" data-count="7500" data-suffix="万+">0</div><div class="lab">累计广告展示量</div></div>
+      <div class="stat"><div class="num" data-count="14" data-suffix="万+">0</div><div class="lab">有效点击</div></div>
+      <div class="stat"><div class="num"><small>$</small>0.04</div><div class="lab">最低单次点击成本</div></div>
+      <div class="stat"><div class="num" data-count="20.78" data-decimals="2" data-suffix="&lt;small&gt;%&lt;/small&gt;">0</div><div class="lab">峰值点击率 CTR</div></div>
+      <div class="stat"><div class="num" data-count="10" data-suffix="+">0</div><div class="lab">覆盖国家 / 地区</div></div>
+      <div class="stat"><div class="num">1.2<small>亿</small></div><div class="lab">行为事件追踪</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num reveal">/ 01 — 真实投放后台</div>
+        <h2 class="sec-title reveal d1">不讲故事，<br>只看<em>后台截图</em>里的硬数据。</h2>
+      </div>
+      <p class="sec-desc reveal d2">以下案例均截取自真实广告与分析平台，覆盖搜索、社交、再营销与数据追踪全链路。</p>
+    </div>
+
+    <!-- CASE 1: Google Ads SEM -->
+    <article class="case">
+      <div class="case-media reveal">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">ads.google.com / overview — SEM-GD</span></div>
+          <img src="Google01.jpg" alt="Google Ads 搜索广告后台概览" loading="lazy" />
+        </div>
+      </div>
+      <div class="case-body reveal d1">
+        <span class="platform-tag"><span class="chip" style="background:linear-gradient(135deg,#4285F4,#34A853)">G</span>Google Ads · 搜索 SEM</span>
+        <h3>低成本撬动<em>高意向流量</em></h3>
+        <p>以品牌词与通用词组合策略，精准捕获搜索意图。在 $4.77K 投放下实现 61.8 万次曝光，单次点击成本压至行业领先水平。</p>
+        <div class="metrics">
+          <div class="metric"><div class="v">28.1<small>K</small></div><div class="k">点击量</div></div>
+          <div class="metric"><div class="v">618<small>K</small></div><div class="k">展示次数</div></div>
+          <div class="metric"><div class="v"><small>$</small>0.17</div><div class="k">平均 CPC</div></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 2: Meta -->
+    <article class="case flip">
+      <div class="case-media reveal">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">business.facebook.com / ad sets — YSN-05</span></div>
+          <img src="Meta.jpg" alt="Meta 广告组效果后台" loading="lazy" />
+        </div>
+      </div>
+      <div class="case-body reveal d1">
+        <span class="platform-tag"><span class="chip" style="background:linear-gradient(135deg,#0866FF,#0a52cc)">M</span>Meta Ads · 社交投放</span>
+        <h3>20.78% 的<em>惊艳点击率</em></h3>
+        <p>通过轮播、对比与再营销素材分层测试，7 组广告组持续放量。点击率最高突破 20%，单次转化成本低至 $0.36。</p>
+        <div class="metrics">
+          <div class="metric"><div class="v">20.78<small>%</small></div><div class="k">峰值 CTR</div></div>
+          <div class="metric"><div class="v"><small>$</small>0.04</div><div class="k">最低 CPC</div></div>
+          <div class="metric"><div class="v"><small>$</small>0.36</div><div class="k">单次转化成本</div></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 3: Meta Global -->
+    <article class="case">
+      <div class="case-media reveal">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">business.facebook.com / campaigns — 42 active</span></div>
+          <img src="Meta%20Global.jpg" alt="Meta 全球多目标广告系列" loading="lazy" />
+        </div>
+      </div>
+      <div class="case-body reveal d1">
+        <span class="platform-tag"><span class="chip" style="background:linear-gradient(135deg,#0866FF,#7c3aed)">M</span>Meta Ads · 全球多目标</span>
+        <h3>42 个广告系列<em>规模化增长</em></h3>
+        <p>同时运营表单获客、落地页浏览、注册转化等多重目标。单系列触达 284 万人，跨目标协同最大化整体 ROI。</p>
+        <div class="metrics">
+          <div class="metric"><div class="v">2.84<small>M</small></div><div class="k">单系列展示</div></div>
+          <div class="metric"><div class="v">42</div><div class="k">在投广告系列</div></div>
+          <div class="metric"><div class="v">4,678</div><div class="k">单系列结果</div></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 4: Bing -->
+    <article class="case flip">
+      <div class="case-media reveal">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">ads.microsoft.com / overview</span></div>
+          <img src="Bing.jpg" alt="Microsoft Advertising 后台概览" loading="lazy" />
+        </div>
+      </div>
+      <div class="case-body reveal d1">
+        <span class="platform-tag"><span class="chip" style="background:linear-gradient(135deg,#00A4EF,#0078D4)">⊞</span>Microsoft Advertising · Bing</span>
+        <h3>7,476 万次<em>跨国曝光</em></h3>
+        <p>覆盖日本、越南、台湾、泰国等多市场的搜索网络，借助 Bing 高净值人群获取增量流量，点击量周环比稳定攀升。</p>
+        <div class="metrics">
+          <div class="metric"><div class="v">74.7<small>M</small></div><div class="k">展示量</div></div>
+          <div class="metric"><div class="v">112<small>K</small></div><div class="k">点击量</div></div>
+          <div class="metric"><div class="v">423</div><div class="k">转化次数</div></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 5: Google Hina -->
+    <article class="case">
+      <div class="case-media reveal">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">ads.google.com / campaigns — HINA-EBC</span></div>
+          <img src="Google-Hina.jpg" alt="Google Ads 广告系列明细" loading="lazy" />
+        </div>
+      </div>
+      <div class="case-body reveal d1">
+        <span class="platform-tag"><span class="chip" style="background:linear-gradient(135deg,#FBBC05,#EA4335)">G</span>Google Ads · 转化优化</span>
+        <h3>以转化价值<em>驱动出价</em></h3>
+        <p>采用「目标每次转化费用」与「最大化转化价值」智能出价，多广告系列协同优化，让每一次曝光都向成交看齐。</p>
+        <div class="metrics">
+          <div class="metric"><div class="v">60,121</div><div class="k">展示次数</div></div>
+          <div class="metric"><div class="v"><small>$</small>15K</div><div class="k">投放费用</div></div>
+          <div class="metric"><div class="v">166.5</div><div class="k">转化次数</div></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 6: GA -->
+    <article class="case flip">
+      <div class="case-media reveal">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">analytics.google.com / reports</span></div>
+          <img src="GA.jpg" alt="Google Analytics 4 数据报表" loading="lazy" />
+        </div>
+      </div>
+      <div class="case-body reveal d1">
+        <span class="platform-tag"><span class="chip" style="background:linear-gradient(135deg,#F9AB00,#E37400)">▲</span>Google Analytics 4 · 数据洞察</span>
+        <h3>1.2 亿事件<em>全程可视</em></h3>
+        <p>以 GA4 沉淀完整用户行为数据，427 万活跃用户、938 万新用户尽在掌握。让每一次预算决策都有数据支撑。</p>
+        <div class="metrics">
+          <div class="metric"><div class="v">427<small>万</small></div><div class="k">活跃用户</div></div>
+          <div class="metric"><div class="v">938<small>万</small></div><div class="k">新增用户</div></div>
+          <div class="metric"><div class="v">1.2<small>亿</small></div><div class="k">事件计数</div></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 7: GTM -->
+    <article class="case">
+      <div class="case-media reveal">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">tagmanager.google.com / accounts</span></div>
+          <img src="GTM.jpg" alt="Google Tag Manager 多地区容器" loading="lazy" />
+        </div>
+      </div>
+      <div class="case-body reveal d1">
+        <span class="platform-tag"><span class="chip" style="background:linear-gradient(135deg,#4285F4,#246FDB)">◆</span>Google Tag Manager · 追踪部署</span>
+        <h3>多市场<em>追踪基建</em></h3>
+        <p>为 非洲、巴西、日本、韩国、印尼、泰国、越南等多地区分别部署独立容器，统一管理转化追踪与事件埋点，数据干净可信。</p>
+        <div class="metrics">
+          <div class="metric"><div class="v">12<small>+</small></div><div class="k">追踪容器</div></div>
+          <div class="metric"><div class="v">10<small>+</small></div><div class="k">地区站点</div></div>
+          <div class="metric"><div class="v">100<small>%</small></div><div class="k">转化可追踪</div></div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- REGIONS -->
+<section id="regions" class="regions">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num reveal">/ 02 — 全球市场</div>
+        <h2 class="sec-title reveal d1">投放足迹<br>遍布<em>四大洲</em>。</h2>
+      </div>
+      <p class="sec-desc reveal d2">从亚太到拉美，本地化语言、本地化素材、本地化出价策略，真正打入每一个目标市场。</p>
+    </div>
+    <div class="region-grid">
+      <div class="region reveal"><span class="flag"><img class="fl" src="https://flagcdn.com/jp.svg" alt="日本国旗" loading="lazy"></span><div class="rn">日本</div><div class="rc">JP / GTM-WBTH</div></div>
+      <div class="region reveal d1"><span class="flag"><img class="fl" src="https://flagcdn.com/kr.svg" alt="韩国国旗" loading="lazy"></span><div class="rn">韩国</div><div class="rc">KR / GTM-P7P7</div></div>
+      <div class="region reveal d2"><span class="flag"><img class="fl" src="https://flagcdn.com/tw.svg" alt="中国台湾旗帜" loading="lazy"></span><div class="rn">中国台湾</div><div class="rc">TW / GTM-NGPR</div></div>
+      <div class="region reveal d3"><span class="flag"><img class="fl" src="https://flagcdn.com/vn.svg" alt="越南国旗" loading="lazy"></span><div class="rn">越南</div><div class="rc">VN / GTM-WDSP</div></div>
+      <div class="region reveal d4"><span class="flag"><img class="fl" src="https://flagcdn.com/th.svg" alt="泰国国旗" loading="lazy"></span><div class="rn">泰国</div><div class="rc">TH / GTM-N3PJ</div></div>
+      <div class="region reveal"><span class="flag"><img class="fl" src="https://flagcdn.com/id.svg" alt="印度尼西亚国旗" loading="lazy"></span><div class="rn">印度尼西亚</div><div class="rc">ID / GTM-T8Z7</div></div>
+      <div class="region reveal d1"><span class="flag"><img class="fl" src="https://flagcdn.com/br.svg" alt="巴西国旗" loading="lazy"></span><div class="rn">巴西</div><div class="rc">BR / GTM-TRDG</div></div>
+      <div class="region reveal d2"><span class="flag"><img class="fl" src="https://flagcdn.com/mx.svg" alt="墨西哥国旗（拉美西语区）" loading="lazy"></span><div class="rn">拉美西语区</div><div class="rc">LATAM-ES</div></div>
+      <div class="region reveal d3"><span class="flag"><img class="fl" src="https://flagcdn.com/sn.svg" alt="塞内加尔国旗（非洲法语区）" loading="lazy"></span><div class="rn">非洲 / 法语区</div><div class="rc">AF / GTM-N6BQ</div></div>
+      <div class="region reveal d4"><span class="flag"><img class="gl" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f310.svg" alt="全球" loading="lazy"></span><div class="rn">全球站</div><div class="rc">Global / MSH8</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="cap">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num reveal">/ 03 — 我们能做什么</div>
+        <h2 class="sec-title reveal d1">全链路效果增长<em>合伙人</em>。</h2>
+      </div>
+      <p class="sec-desc reveal d2">从渠道策略到数据归因，端到端为你的增长负责。</p>
+    </div>
+    <div class="cap-grid">
+      <div class="cap reveal">
+        <div class="ico">①</div>
+        <h4>全渠道投放</h4>
+        <p>Google 搜索 / PMax、Meta 社交、Microsoft Bing 多渠道协同布局，覆盖用户决策全旅程。</p>
+      </div>
+      <div class="cap reveal d1">
+        <div class="ico">②</div>
+        <h4>数据追踪闭环</h4>
+        <p>GA4 + GTM 标准化埋点与转化追踪部署，确保每一笔投放都可归因、可优化、可复盘。</p>
+      </div>
+      <div class="cap reveal d2">
+        <div class="ico">③</div>
+        <h4>智能出价优化</h4>
+        <p>以转化价值为核心的智能竞价策略，持续 A/B 测试素材与受众,把 CPC 与 CPA 压到极致。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="wrap">
+  <div class="cta reveal">
+    <h2>让我们一起<br>把预算变成<em>增长</em>。</h2>
+    <p>无论你处在出海哪个阶段，我们都能为你定制一套数据驱动的效果广告方案。</p>
+    <a href="https://t.me/MeldoLee" target="_blank" rel="noopener" class="btn btn-primary btn-tg">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.94 4.5 18.6 19.2c-.25 1.1-.92 1.37-1.86.85l-5.14-3.79-2.48 2.39c-.27.27-.5.5-1.03.5l.37-5.23 9.52-8.6c.41-.37-.09-.57-.64-.2L5.1 12.05l-5.06-1.58c-1.1-.34-1.12-1.1.23-1.62L20.5 2.92c.92-.34 1.72.2 1.44 1.58z" transform="translate(1 0)"/></svg>
+      通过 Telegram 联系我
+    </a>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lightbox" aria-hidden="true" role="dialog" aria-label="案例原图查看">
+  <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+  <img src="" alt="案例原图" id="lbImg">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="brand"><span class="dot"></span>Alex&#39;s 投放案例</div>
+    <div class="mono">数据来源 · 真实广告投放后台 / 仅作效果展示</div>
+    <div class="mono">© 2026 · GROWTH BY ALEX</div>
+  </div>
+</footer>
+
+<script>
+  // nav scroll state
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20));
+
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+
+  // count-up
+  const fmt=(n,d)=> d? n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}) : Math.round(n).toLocaleString('en-US');
+  const cio=new IntersectionObserver((es)=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const el=e.target,
+            target=parseFloat(el.dataset.count),
+            dec=parseInt(el.dataset.decimals||0,10),
+            suf=el.dataset.suffix||'';
+      let start=null;const dur=1500;
+      const step=(t)=>{
+        if(!start)start=t;
+        const p=Math.min((t-start)/dur,1),
+              eased=1-Math.pow(1-p,3),
+              val=target*eased;
+        el.innerHTML=fmt(val,dec)+(p===1?suf:'');
+        if(p<1)requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      cio.unobserve(el);
+    })
+  },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+  // lightbox: click case image to view full-size original
+  const lb=document.getElementById('lightbox'),
+        lbImg=document.getElementById('lbImg'),
+        lbCap=document.getElementById('lbCap'),
+        lbClose=document.getElementById('lbClose');
+  function openLb(src,cap){
+    lbImg.src=src;lbCap.textContent=cap||'';
+    lb.classList.add('open');lb.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+  }
+  function closeLb(){
+    lb.classList.remove('open');lb.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  document.querySelectorAll('.frame').forEach(frame=>{
+    const img=frame.querySelector('img');
+    if(!img)return;
+    const badge=document.createElement('span');
+    badge.className='zoom';
+    badge.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>点击放大';
+    frame.appendChild(badge);
+    const tag=frame.closest('.case')?.querySelector('.platform-tag');
+    const cap=tag?tag.textContent.trim():(img.alt||'');
+    frame.addEventListener('click',()=>openLb(img.src,cap));
+  });
+  lbClose.addEventListener('click',closeLb);
+  lb.addEventListener('click',e=>{if(e.target!==lbImg)closeLb()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+</script>
+</body>
+</html>
